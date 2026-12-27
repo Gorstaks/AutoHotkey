@@ -1,49 +1,12 @@
-#  MuteDiscord
+# MuteDiscord
 
-> **AutoHotkey script that automatically mutes Discord when its window becomes active.**
+When the Discord desktop app comes to the foreground, this script makes one attempt to mute your microphone in Discord. It leaves the Windows microphone settings alone. **Check the microphone icon before relying on it.**
 
----
+1. Download [MuteDiscord.ahk](MuteDiscord.ahk) and [MuteDiscord.ps1](MuteDiscord.ps1) from main into the same folder. The old 0.0.1 script can unmute you.
+2. Run the AHK file with AutoHotkey v1.1 and bring Discord to the foreground. Windows PowerShell must be allowed to run the helper.
+3. Check Discord. The script exits after one attempt. Run it again to retry.
 
-##  Overview
-
-MuteDiscord is a lightweight AutoHotkey script that monitors the active window title every second. When it detects a Discord window in the foreground, it sends `Ctrl+Shift+M` (Discord's toggle-mute shortcut) to mute your microphone. It only fires once per activation - switching away and back will mute again.
-
-Useful if you want Discord muted by default whenever you tab into it.
-
----
-
-##  How It Works
-
-1.  **Polling Loop** - Checks the active window title every 1 second
-2.  **Title Match** - Uses partial matching (`SetTitleMatchMode, 2`) to detect any window containing "Discord"
-3.  **Send Mute** - Sends `Ctrl+Shift+M` once when Discord becomes the foreground window
-4.  **One-Shot Flag** - A `Muted` flag prevents repeated mute toggles while Discord stays focused
-
----
-
-##  Usage
-
-1. Install [AutoHotkey v1.x](https://www.autohotkey.com/)
-2. Double-click `MuteDiscord.ahk` to run it
-3. Switch to Discord - your mic will be muted automatically
-
-To stop the script, right-click the AutoHotkey tray icon and select **Exit**.
-
----
-
-##  Requirements
-
-- **Windows**
-- **AutoHotkey v1.x** (uses legacy syntax: `SetTitleMatchMode, 2`, `Send ^+m`)
-
----
-
-##  Notes
-
-- The script sends `Ctrl+Shift+M` which is Discord's default mute keybind. If you've remapped it, the script won't work as expected.
-- The mute flag resets when you switch away from Discord, so returning to Discord will mute again.
-
----
+The helper looks for one visible, enabled button named exactly **Mute** using Windows UI Automation. It skips **Unmute**, ambiguous results, browser tabs and unrecognized labels. Other languages, changed layouts or inaccessible controls can prevent muting. Discord can still change state between the final check and the click. This is a convenience tool, not a privacy guarantee.
 
 ##  License & Disclaimer
 
